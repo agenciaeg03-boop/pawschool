@@ -138,8 +138,8 @@ footer .col{padding-block:24px;display:flex;flex-direction:column;gap:10px;align
       <li>"Stuck?" troubleshooting guide</li>
       <li>High-value treat guide</li>
     </ul>
-    <a class="cta buy" href="#order">Yes! Add Fast Track to My Order<small>$37 · One-time payment</small></a>
-    <a class="no decline" href="#order">No thanks, I'll figure out the order of lessons on my own</a>
+    <a class="cta buy" href="https://www.checkout-ds24.com/answer/yes?template=light">Yes! Add Fast Track to My Order<small>$37 · One-time payment</small></a>
+    <a class="no decline" href="https://www.checkout-ds24.com/answer/no">No thanks, I'll figure out the order of lessons on my own</a>
     <p class="note">Protected by our 60-day money-back guarantee. This offer is not shown again after you leave this page.</p>
   </div>
 </main>
@@ -149,12 +149,6 @@ footer .col{padding-block:24px;display:flex;flex-direction:column;gap:10px;align
   <p>© 2026 PawSchool · Reward-based training for dogs and cats. Educational content, not a substitute for veterinary advice.</p>
 </div></footer>
 
-<script>
-// Paste your links here to activate the buttons.
-const UPSELL_CHECKOUT_URL = ""; // checkout / one-click upsell link
-const DECLINE_URL = "";         // where "No thanks" goes (downsell or thank-you page)
-const set = (sel, url) => url && document.querySelectorAll(sel).forEach(a => { a.href = url; });
-set(".buy", UPSELL_CHECKOUT_URL);
-set(".decline", DECLINE_URL);
-</script>
+<script src="https://www.digistore24-scripts.com/service/digistore.js"></script>
+<script>digistoreUpsell()</script>
 </html>
