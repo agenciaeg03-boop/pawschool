@@ -51,9 +51,9 @@ footer .col{padding-block:22px;display:flex;flex-direction:column;gap:8px;align-
   <div class="box">
     <p>Everything opens right in your browser. There is no password or login. Bookmark both links or save them to your phone's home screen:</p>
     <p><strong>30-day plan</strong></p>
-    <div class="copy"><code id="link">https://agenciaeg03-boop.github.io/pawschool/fast-track-plan.html</code><button id="copyBtn" type="button">Copy</button></div>
+    <div class="copy"><code id="link" data-page="fast-track-plan.html">fast-track-plan.html</code><button id="copyBtn" type="button">Copy</button></div>
     <p><strong>PawSchool lessons</strong></p>
-    <div class="copy"><code id="link2">https://agenciaeg03-boop.github.io/pawschool/app.html</code><button id="copyBtn2" type="button">Copy</button></div>
+    <div class="copy"><code id="link2" data-page="app.html">app.html</code><button id="copyBtn2" type="button">Copy</button></div>
   </div>
 
   <h2>How to get started</h2>
@@ -72,6 +72,7 @@ footer .col{padding-block:22px;display:flex;flex-direction:column;gap:8px;align-
   <p>© 2026 PawSchool</p>
 </div></footer>
 <script>
+document.querySelectorAll("code[data-page]").forEach(c => { try { c.textContent = new URL(c.dataset.page, location.href).href; } catch (e) {} });
 document.getElementById("copyBtn").addEventListener("click", async e => {
   const t = document.getElementById("link").textContent;
   try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; }

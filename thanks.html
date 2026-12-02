@@ -49,7 +49,7 @@ footer .col{padding-block:22px;display:flex;flex-direction:column;gap:8px;align-
   <h2>Save your access link</h2>
   <div class="box">
     <p>PawSchool opens right in your browser. There is no password or login. Bookmark this link or save it to your phone's home screen so you can come back any time:</p>
-    <div class="copy"><code id="link">https://agenciaeg03-boop.github.io/pawschool/app.html</code><button id="copyBtn" type="button">Copy</button></div>
+    <div class="copy"><code id="link" data-page="app.html">app.html</code><button id="copyBtn" type="button">Copy</button></div>
   </div>
 
   <h2>How to get started</h2>
@@ -68,6 +68,7 @@ footer .col{padding-block:22px;display:flex;flex-direction:column;gap:8px;align-
   <p>© 2026 PawSchool</p>
 </div></footer>
 <script>
+document.querySelectorAll("code[data-page]").forEach(c => { try { c.textContent = new URL(c.dataset.page, location.href).href; } catch (e) {} });
 document.getElementById("copyBtn").addEventListener("click", async e => {
   const t = document.getElementById("link").textContent;
   try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; }
